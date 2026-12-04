@@ -1,0 +1,1 @@
+This file ensures the public iClick iOS build workflow is triggered for the current branch revision.
