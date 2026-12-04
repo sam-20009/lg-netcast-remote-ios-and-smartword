@@ -1,0 +1,15 @@
+name: ClickerNetCast
+options:
+  bundleIdPrefix: dev.clicker
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  ClickerNetCast:
+    type: application
+    platform: iOS
+    sources: [ClickerNetCast]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.clicker.netcast.ios
+        INFOPLIST_KEY_CFBundleDisplayName: Clicker NetCast
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find and control LG NetCast TVs on your local network.
