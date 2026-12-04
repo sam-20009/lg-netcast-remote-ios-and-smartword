@@ -1,0 +1,1 @@
+Trigger the latest iClick iOS device build with the non-concurrency-canceling macOS workflow.
