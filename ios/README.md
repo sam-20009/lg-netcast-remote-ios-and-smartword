@@ -20,7 +20,7 @@ The original Android/Kotlin project remains separate and is not replaced by this
 
 The GitHub Actions workflow builds an unsigned device-targeted IPA and uploads it as the **iClick-IPA-unsigned** artifact. Unsigned means it is not signed with an Apple development or distribution certificate; installation depends on a compatible sideloading/signing method. This is not an App Store-ready or TestFlight build.
 
-Open the repository's Actions tab, select the latest **Build iClick IPA** run, and download the **iClick-IPA-unsigned** artifact. The ZIP contains iClick.ipa.
+Open the repository's Actions tab, select the latest successful **Build iClick IPA** run, and download the **iClick-IPA-unsigned** artifact. The ZIP contains iClick.ipa.
 
 ## Search tags
 
