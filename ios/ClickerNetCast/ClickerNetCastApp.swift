@@ -1,5 +1,5 @@
 import SwiftUI
-
-@main struct ClickerNetCastApp: App {
- var body: some Scene { WindowGroup { RemoteHome() } }
+@main
+struct iClickApp: App {
+    var body: some Scene { WindowGroup { RemoteHome() } }
 }

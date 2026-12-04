@@ -1,4 +1,4 @@
-name: iOS build
+name: Build iClick IPA
 on:
   push:
     branches: [ios-apple-tv-remote-mvp]
@@ -9,13 +9,28 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Generate app icon
+        run: swift ios/scripts/generate-app-icon.swift
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
         run: xcodegen generate --spec ios/project.yml
-      - name: Build iOS Simulator app
-        run: xcodebuild -project ios/ClickerNetCast.xcodeproj -scheme ClickerNetCast -sdk iphonesimulator -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Build iOS device app (unsigned)
+        run: |
+          xcodebuild \
+            -project ios/iClick.xcodeproj \
+            -scheme iClick \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/iClick.app Payload/
+          /usr/bin/zip -r iClick.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: ClickerNetCast-iOS-Simulator
-          path: build/Build/Products/Release-iphonesimulator/ClickerNetCast.app
+          name: iClick-IPA-unsigned
+          path: iClick.ipa
+          if-no-files-found: error
