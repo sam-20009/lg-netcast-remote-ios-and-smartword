@@ -4,15 +4,18 @@ on:
     branches: [ios-apple-tv-remote-mvp]
     paths: ['ios/**', '.github/workflows/ios-build.yml']
   workflow_dispatch:
+concurrency:
+  group: iclick-ios-build
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Generate app icon
-        run: swift ios/scripts/generate-app-icon.swift
       - name: Install XcodeGen
         run: brew install xcodegen
+      - name: Generate app icon
+        run: swift ios/scripts/generate-app-icon.swift
       - name: Generate Xcode project
         run: xcodegen generate --spec ios/project.yml
       - name: Build iOS device app (unsigned)
