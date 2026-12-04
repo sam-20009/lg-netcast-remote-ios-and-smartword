@@ -4,9 +4,6 @@ on:
     branches: [ios-apple-tv-remote-mvp]
     paths: ['ios/**', '.github/workflows/ios-build.yml']
   workflow_dispatch:
-concurrency:
-  group: iclick-ios-build
-  cancel-in-progress: true
 jobs:
   build:
     runs-on: macos-14
